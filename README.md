@@ -30,8 +30,7 @@ Ticket entrant
 - **Embeddings** : local, CPU (léger, ~2 Go)
 - **Vector store** : ChromaDB
 - **Orchestration** : LangChain (agent + tools)
-- **Classification** : embeddings `intfloat/multilingual-e5-large` + LogisticRegression
-  (même approche que ta pipeline AI Associates — tu peux réutiliser le modèle entraîné)
+- **Classification** : embeddings `sentence-transformers/all-MiniLM-L6-v2` + LogisticRegression
 - **API** : FastAPI
 - **Storage** : SQLite
 
@@ -60,7 +59,7 @@ uvicorn src.main:app --reload
 
 ### Note sur le choix LLM local vs API
 
-Les embeddings (`multilingual-e5-large`) tournent en local sur CPU sans souci, quelle que soit ta config.
+Les embeddings (`sentence-transformers/all-MiniLM-L6-v2`) tournent en local sur CPU sans souci, quelle que soit ta config.
 Pour la génération de réponse, plusieurs options :
 - **8 Go de RAM** (config actuelle) : API Groq — gratuite, sans carte bancaire, rapide (matériel LPU dédié). Limité à 30 requêtes/min et ~1000 requêtes/jour sur le modèle `llama-3.3-70b-versatile`, largement suffisant pour une démo.
 - **≥16 Go de RAM** : tu peux repasser sur un LLM local via Ollama (`ollama pull llama3.1`, puis remplace `ChatGroq` par `ChatOllama` dans `src/agent.py`) si tu veux zéro dépendance externe.
