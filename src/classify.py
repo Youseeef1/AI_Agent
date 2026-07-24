@@ -30,8 +30,19 @@ MODEL_DIR = Path("data/models")
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-
-def load_ticket_data(sample_size: int = 3000) -> pd.DataFrame:
+CATEGORY_MAPPING = {
+    "Billing and Payments": "facturation",
+    "Customer Service": "compte",
+    "General Inquiry": "compte",
+    "Human Resources": "rh",
+    "IT Support": "technique",
+    "Product Support": "technique",
+    "Returns and Exchanges": "livraison",
+    "Sales and Pre-Sales": "commercial",
+    "Service Outages and Maintenance": "technique",
+    "Technical Support": "technique",
+}
+def load_ticket_data(sample_size: int = 15000) -> pd.DataFrame:
     """Télécharge et prépare les tickets. sample_size limite le volume pour
     un entraînement rapide en démo (le dataset complet fait ~62k lignes)."""
     print(f"Téléchargement de {HF_DATASET} depuis Hugging Face...")
@@ -45,6 +56,7 @@ def load_ticket_data(sample_size: int = 3000) -> pd.DataFrame:
     # subject + body -> texte du ticket ; queue (département) -> catégorie
     df["ticket_text"] = (df["subject"].fillna("") + " " + df["body"]).str.strip()
     df = df.rename(columns={"queue": "category"})
+    df["category"] = df["category"].map(CATEGORY_MAPPING).fillna("autre")
     return df[["ticket_text", "category", "priority"]]
 
 

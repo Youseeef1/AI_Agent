@@ -62,4 +62,4 @@ def build_vectorstore(sample_size: int = DEFAULT_SAMPLE_SIZE):
 
 
 if __name__ == "__main__":
-        build_vectorstore(sample_size=2000)
+        build_vectorstore(sample_size=0)
