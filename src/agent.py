@@ -20,7 +20,7 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 LLM_MODEL = "llama-3.3-70b-versatile"  # génération via API Groq, gratuit
 
 # seuils de décision — à ajuster selon les résultats du classifieur
-CONFIDENCE_THRESHOLD = 0.2
+CONFIDENCE_THRESHOLD = 0.3
 HIGH_PRIORITY_LABELS = {"high", "urgent", "critical", "haute", "critique"}
 
 _encoder = None
